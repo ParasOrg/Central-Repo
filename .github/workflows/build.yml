@@ -6,17 +6,15 @@ on:
       repository:
         required: true
         type: string
-
       branch:
         required: true
         type: string
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Target Repository
         uses: actions/checkout@v4
         with:
@@ -27,12 +25,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Verify Java Version
+      - name: Verify Java Installation
         run: java -version
 
-      - name: Verify Maven Version
+      - name: Verify Maven Installation
         run: mvn -version
 
       - name: Build Project
