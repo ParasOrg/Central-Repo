@@ -1,0 +1,23 @@
+name: Central Build Pipeline
+
+on:
+  workflow_call:
+    inputs:
+      repository:
+        required: true
+        type: string
+
+      branch:
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Print Inputs
+        run: |
+          echo "Repository : ${{ inputs.repository }}"
+          echo "Branch     : ${{ inputs.branch }}"
